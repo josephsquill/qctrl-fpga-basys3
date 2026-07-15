@@ -283,35 +283,6 @@ The software is organized as a reusable Python package rather than a single note
             Oscilloscope or Logic Analyzer
 ```
 
----
-
-## Example Experiment Program
-
-A representative instruction sequence may look like:
-
-```text
-SET_FREQ    CH0, 2_MHZ
-SET_PHASE   CH0, 0_DEG
-SET_GAIN    CH0, 0.75
-
-PLAY        CH0, GAUSSIAN, 200_CYCLES
-WAIT        500_CYCLES
-
-ACQUIRE     256_SAMPLES
-CLASSIFY    RESULT0
-BRANCH_IF   RESULT0, STATE_1, RESET
-
-END
-
-RESET:
-PLAY        CH0, CORRECTION, 200_CYCLES
-END
-```
-
-The software assembler converts these instructions into the binary format expected by the FPGA instruction decoder.
-
----
-
 ## Hardware Platform
 
 ### FPGA Board
@@ -531,21 +502,6 @@ Basys 3 Hardware Execution
 Vivado ILA and External Timing Measurements
 ```
 
-### Planned Test Categories
-
-- Directed unit tests
-- Boundary-condition tests
-- Randomized instruction programs
-- Invalid instruction tests
-- Fixed-point overflow tests
-- Reproducible PRNG tests
-- FPGA-versus-Python comparison
-- Feedback-latency tests
-- Communication fault injection
-- Long-duration stability tests
-
----
-
 ## Project Requirements
 
 Example requirements include:
@@ -653,95 +609,6 @@ qctrl-fpga-basys3/
     └── demo/
 ```
 
----
-
-## Development Roadmap
-
-### Phase 1 — Communication and Sequencing
-
-- [ ] Define instruction format
-- [ ] Define register map
-- [ ] Implement UART receiver and transmitter
-- [ ] Implement packet validation
-- [ ] Implement instruction memory
-- [ ] Implement program counter
-- [ ] Implement `PLAY`, `WAIT`, and `END`
-- [ ] Verify deterministic GPIO timing
-
-### Phase 2 — Waveform Generation
-
-- [ ] Implement DDS phase accumulator
-- [ ] Implement sine/cosine lookup
-- [ ] Add frequency configuration
-- [ ] Add phase configuration
-- [ ] Add amplitude scaling
-- [ ] Add rectangular envelope
-- [ ] Add Gaussian-style envelope
-- [ ] Compare FPGA samples with Python reference
-
-### Phase 3 — Synthetic Readout
-
-- [ ] Implement seeded PRNG
-- [ ] Implement configurable I/Q centers
-- [ ] Add adjustable noise
-- [ ] Add gain and offset errors
-- [ ] Stream raw I/Q data to Python
-- [ ] Visualize calibration data in Jupyter
-
-### Phase 4 — Classification
-
-- [ ] Fit linear classifier in Python
-- [ ] Define fixed-point coefficient formats
-- [ ] Upload classifier coefficients
-- [ ] Implement hardware classifier
-- [ ] Compare FPGA and Python labels
-- [ ] Generate confusion matrix
-
-### Phase 5 — Conditional Feedback
-
-- [ ] Implement `ACQUIRE`
-- [ ] Implement `CLASSIFY`
-- [ ] Implement `BRANCH_IF`
-- [ ] Implement corrective pulse path
-- [ ] Add hardware timestamps
-- [ ] Measure FPGA feedback latency
-- [ ] Implement host-mediated feedback
-- [ ] Compare latency distributions
-
-### Phase 6 — Verification and Documentation
-
-- [ ] Add fault injection
-- [ ] Complete regression suite
-- [ ] Run long-duration stability test
-- [ ] Capture Vivado utilization reports
-- [ ] Capture timing reports
-- [ ] Record ILA traces
-- [ ] Record oscilloscope measurements
-- [ ] Document one detailed debugging case
-- [ ] Record project demonstration
-
----
-
-## Current Limitations
-
-This project is intentionally limited in scope.
-
-It does not currently provide:
-
-- Physical qubit control
-- Cryogenic operation
-- Microwave-frequency RF output
-- High-speed RF ADC or DAC conversion
-- JESD204 converter interfaces
-- Production-quality quantum-hardware control
-- Physical quantum-state measurement
-- General quantum-circuit simulation
-- Performance representative of commercial quantum-control systems
-
-These limitations are accepted because the project’s purpose is to study the reusable digital-control architecture using accessible FPGA hardware.
-
----
-
 ## Future Extensions
 
 Possible future work includes:
@@ -810,8 +677,6 @@ The finished repository will include:
 ## Disclaimer
 
 QCtrl-FPGA is an independent educational engineering project.
-
-It is not affiliated with, endorsed by, or representative of IBM, IBM Quantum, AMD, Xilinx, Digilent, or any commercial quantum-control platform.
 
 All quantum-control terminology in this repository refers to simplified classical control-system concepts implemented at reduced frequency and complexity for educational and portfolio purposes.
 

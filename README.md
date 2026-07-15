@@ -569,12 +569,6 @@ All quantum-control terminology in this repository refers to simplified classica
 
 ---
 
-## License
-
-This project is released under the MIT License. See LICENSE for details.
-
----
-
 ## Author
 
 **Joseph Squillacioti**  
